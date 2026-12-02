@@ -26,6 +26,7 @@
 - Contextualization (RAG) workflow: `contextualization_workflow.md`
 - Canonical datasets: `canonical_datasets.md`
 - News corpus pipeline (experimental, research-only): `news_corpus_pipeline.md`
+- Cockpit action runner (`/run`, TUI buttons, doctor): `cockpit_actions.md`
 
 ### Migration / historical
 
