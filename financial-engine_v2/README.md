@@ -201,6 +201,13 @@ Operational controls:
 - Single active action at a time (new runs are blocked while one job is running).
 - "Kill Running Action" is available in both Chat and Operations screens for long-running jobs.
 
+Action runner contract: `../docs/cockpit_actions.md`.
+
+Defaults that change the ticker set:
+- Chat "Probe System Tickers (5y)" and `/run probe_all_system_tickers` pass `--ticker BHP --years 5 --max-tickers 0`. `ticker=` leaves the filter off so the script reads distinct `documents.ticker` values.
+- Chat "Sort ASX Docs" omits `--ticker` and adds `--only-unsorted`. The phrase `sort asx docs` is a different command: `--ticker DOCS`.
+- Operations shortcuts read the args box. It starts as `ticker=BHP years=5`, so the Operations Sort button sorts BHP.
+
 ## Key environment variables
 - `OLLAMA_URL` (default `http://host.docker.internal:11434`)
 - `EMBED_MODEL` (default `nomic-embed-text`)
