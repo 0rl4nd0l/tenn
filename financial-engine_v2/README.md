@@ -106,8 +106,7 @@ These are the two production workflows currently packaged.
    - `python3 scripts/full_history_ticker_sync.py --ticker-universe-file data/raw/asx_ticker_universe.txt --max-tickers 50 --years 10`
    - Includes retry handling and automatic pending-download resume.
    - Includes optional ticker pacing controls (`--ticker-delay-seconds`, `--ticker-delay-jitter-seconds`) and per-ticker progress logs.
-   - Includes automatic post-ingestion announcement-type classification into folders under `data/asx/importance/{ticker}/{announcement_type}`.
-   - Source docs are also sorted under `data/asx/docs/{ticker}/{announcement_type}` (configurable).
+   - After a sync backfill, newly inserted PDFs that downloaded successfully are classified into `data/asx/docs/{ticker}/{announcement_type}`. The `data/asx/importance/` mirror stays off unless `IMPORTANCE_MATERIALIZE_OUTPUT=true`. Rules: `../docs/announcement_classification.md`.
    - Saved PDF names are structured: `YYYY-MM-DD_<announcement-title>_<document_id>.pdf`
    - JSON reports include `run_metadata` (script, python version, git branch/commit/dirty flag) for provenance.
 
@@ -123,7 +122,7 @@ These are the two production workflows currently packaged.
 
 3. Daily ASX all-announcements ingest (separate from ticker backfill):
    - `python3 scripts/daily_asx_all_announcements_action.py --date 2026-02-18`
-   - Ingests all announcements detected on ASX for the target day, inserts new docs, downloads PDFs, and classifies.
+   - Ingests all announcements detected on ASX for the target day, inserts new docs, downloads PDFs, and classifies those new documents.
    - Includes conservative ASX request pacing defaults in sweep mode (`request_delay_ms=700`, `request_jitter_ms=900`, `failure_backoff_ms=2500`).
    - Output JSON: `reports/asx/daily_asx_all_announcements_report.json`
    - JSON reports include `run_metadata` (script, python version, git branch/commit/dirty flag).
@@ -143,10 +142,11 @@ Common edits in `run.py`:
 - `CONFIG["workflow"]`: `"both"`, `"full_history"`, or `"daily_marketindex"`
 
 ## Announcement Type Classification (Manual Backfill)
-Rebuild announcement-type folders for existing ingested docs:
+Rebuild announcement-type folders for ingested docs that already have a PDF and a real `pdf_sha256`. Run these from `financial-engine_v2/` so `--only-unsorted` resolves `data/asx/docs`. Contract: `../docs/announcement_classification.md`.
 
+- `python3 scripts/classify_announcement_importance.py --dry-run --ticker BHP`
 - `python3 scripts/classify_announcement_importance.py --ticker BHP`
-- `python3 scripts/classify_announcement_importance.py --ticker BHP,RIO --limit 500`
+- `python3 scripts/classify_announcement_importance.py --ticker BHP,RIO --limit 500 --only-unsorted`
 
 ## Financial Rebuild + QA
 Rebuild financial rows from already-downloaded docs (no re-download):
