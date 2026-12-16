@@ -206,6 +206,8 @@ Add report-level gates:
 - reviewer acceptance rate,
 - time-to-review.
 
+The coverage line is implemented by `scripts/validate_analysis_report.py` (`validate_analysis_report` in `backend/app/services/analysis_report_schema.py`). The ratio is the count of citation objects with a non-empty `claim`, divided by claim slots in the report fields. `claim` text is unused in that ratio. Evidence ids are checked only when a bundle is passed. The other metrics in this list are outside that module. Operator contract: `../docs/analysis_report_schema.md`.
+
 ### E. Practical model split
 Use smaller specialist steps instead of one huge model:
 - extractor model for metrics/events,

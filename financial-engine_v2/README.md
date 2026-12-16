@@ -251,13 +251,15 @@ If you want a practical setup for running now on limited hardware and scaling cl
 - `docs_model_iteration_playbook.md` (includes a dedicated section on training combined financial + news analysis reports with citation gates)
 
 ## Analysis report schema + citation gate validator
-Phase-E scaffolding now includes a strict JSON-first report contract and a citation/evidence gate validator.
+Standalone JSON gate for one drafted analysis report. Field rules, the citation-count ratio, evidence warnings, and exit codes: `../docs/analysis_report_schema.md`.
 
-Validate a report:
+Validate a report from this directory:
 - `python3 scripts/validate_analysis_report.py --report scripts/fixtures/analysis_report_schema/report_valid.json --evidence scripts/fixtures/analysis_report_schema/evidence_bundle_valid.json`
 
+Exit `0` prints `ok: true`. Exit `2` prints the errors. Exit `1` is a missing file, unreadable JSON, or a `--min-citation-coverage` outside `[0, 1]`.
+
 Run tests:
-- `python3 scripts/test_analysis_report_schema.py`
+- `python3 -m unittest scripts/test_analysis_report_schema.py`
 
 ## Agent context auto-refresh
 To keep Codex context current as the system evolves:
