@@ -44,6 +44,8 @@ sudo apt update && sudo apt install -y tesseract-ocr tesseract-ocr-eng poppler-u
   --ticker BHP
 ```
 
+Selection, `--since`, extraction flags, and the follow-up audit are in `docs/ticker_financial_rebuild.md`.
+
 ### 4) Section capture hardening run
 
 ```bash
