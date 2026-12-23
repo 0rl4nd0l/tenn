@@ -141,6 +141,9 @@ All config is hardcoded in `run.py` under `CONFIG`.
 
 Common edits in `run.py`:
 - `CONFIG["workflow"]`: `"both"`, `"full_history"`, or `"daily_marketindex"`
+- `CONFIG["full_history"]["tickers"]` or `CONFIG["full_history"]["use_asx10"]`
+- `CONFIG["full_history"]["years"]`
+- `CONFIG["daily_marketindex"]["download_limit"]`
 
 ## Announcement Type Classification (Manual Backfill)
 Rebuild announcement-type folders for existing ingested docs:
@@ -157,9 +160,8 @@ Rebuild financial rows from already-downloaded docs (no re-download):
 Audit ticker financial quality (confidence, source-linkage, period gaps):
 
 - `python3 scripts/audit_ticker_financials.py --ticker BHP`
-- `CONFIG["full_history"]["tickers"]` or `CONFIG["full_history"]["use_asx10"]`
-- `CONFIG["full_history"]["years"]`
-- `CONFIG["daily_marketindex"]["download_limit"]`
+
+Operator contract, including candidate filters, SQLite `--since` behavior, exit codes, and cockpit defaults: `../docs/ticker_financial_rebuild.md`.
 
 ## Cockpit TUI (v1)
 Operate chat + ingestion + updater + verification from a single terminal UI.

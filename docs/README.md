@@ -25,6 +25,7 @@
 - Phase gates: `phase_checklist.md`
 - Contextualization (RAG) workflow: `contextualization_workflow.md`
 - Canonical datasets: `canonical_datasets.md`
+- Ticker financial rebuild and audit: `ticker_financial_rebuild.md`
 - News corpus pipeline (experimental, research-only): `news_corpus_pipeline.md`
 
 ### Migration / historical

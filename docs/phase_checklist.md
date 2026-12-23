@@ -13,7 +13,7 @@ Exit gate:
 
 ## P1 Ingest and Dataset Build
 - [ ] Run ticker ingestion (`financial-engine_v2/scripts/ingest_ticker.py`).
-- [ ] Run dataset rebuild (`financial-engine_v2/scripts/rebuild_ticker_dataset.py`).
+- [ ] Run dataset rebuild (`financial-engine_v2/scripts/rebuild_ticker_dataset.py`). See `docs/ticker_financial_rebuild.md`.
 - [ ] Confirm expected docs and dataset files exist.
 
 Exit gate:
