@@ -23,6 +23,7 @@
 ### Workflows
 
 - Phase gates: `phase_checklist.md`
+- Resume pending PDF downloads: `resume_pending_downloads.md`
 - Contextualization (RAG) workflow: `contextualization_workflow.md`
 - Canonical datasets: `canonical_datasets.md`
 - News corpus pipeline (experimental, research-only): `news_corpus_pipeline.md`

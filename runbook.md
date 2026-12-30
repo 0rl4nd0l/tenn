@@ -30,6 +30,8 @@ sudo apt update && sudo apt install -y tesseract-ocr tesseract-ocr-eng poppler-u
   --process-documents
 ```
 
+Pending local PDFs (`pdf_sha256` empty) are retried with `financial-engine_v2/scripts/resume_pending_downloads.py`. See `docs/resume_pending_downloads.md`.
+
 ### 2) Extract one document
 
 ```bash

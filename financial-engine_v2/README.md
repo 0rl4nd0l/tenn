@@ -96,6 +96,14 @@ Recommended sequence:
 2. Run headed MarketIndex recovery CLI
 3. Run PDF integrity audit before enabling extraction/embeddings
 
+## Resume Pending Downloads
+Retry PDFs for existing rows whose `pdf_sha256` is still empty:
+
+- `python3 scripts/resume_pending_downloads.py --ticker BHP --dry-run`
+- `python3 scripts/resume_pending_downloads.py --ticker BHP --process-documents`
+
+Operator contract, including ASX10 default tickers, retry rules, MarketIndex skips, and cockpit defaults: `../docs/resume_pending_downloads.md`.
+
 ## Production CLIs
 These are the two production workflows currently packaged.
 
@@ -219,7 +227,7 @@ Operational controls:
   - `prompt_hash="v1"` stored on `extraction_runs`
 - Iterations/retries today are operational retries around discovery/download, not multi-pass prompt refinement:
   - `scripts/full_history_ticker_sync.py` retries backfill connect errors and runs a resume phase.
-  - `scripts/resume_pending_downloads.py` retries retryable network failures with linear backoff.
+  - `scripts/resume_pending_downloads.py` retries retryable network failures with linear backoff. See `../docs/resume_pending_downloads.md`.
   - `scripts/marketindex_download_pdfs.py` includes a secondary pass for unresolved announcement links.
 - Local isolated mode defaults extraction/embeddings OFF (`ENABLE_EXTRACTION=false`, `ENABLE_EMBEDDINGS=false`) for safe smoke testing; production workflows can enable processing via flags/env.
 
