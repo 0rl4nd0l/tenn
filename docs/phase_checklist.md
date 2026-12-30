@@ -13,6 +13,7 @@ Exit gate:
 
 ## P1 Ingest and Dataset Build
 - [ ] Run ticker ingestion (`financial-engine_v2/scripts/ingest_ticker.py`).
+- [ ] Resume pending PDF downloads when `pdf_sha256` is still empty (`docs/resume_pending_downloads.md`).
 - [ ] Run dataset rebuild (`financial-engine_v2/scripts/rebuild_ticker_dataset.py`).
 - [ ] Confirm expected docs and dataset files exist.
 
